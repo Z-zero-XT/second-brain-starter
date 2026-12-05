@@ -1,6 +1,6 @@
 # 共享知识库
 
-从 [接手指南](start-here.md) 开始。本人确认的背景和偏好见 [通用档案](ai-context/README.md)。AI 独立工作入口在 [AI 目录](../ai/README.md)。
+从 [接手指南](start-here.md) 开始。本人确认的背景和偏好见 [通用档案](ai-context/README.md)。AI 独立工作入口在 [AI 目录](../ai/README.md)。执行和复核记录见[操作日志](activity-log.md)。
 
 ## 项目索引
 
