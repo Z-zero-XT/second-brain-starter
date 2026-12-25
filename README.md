@@ -30,3 +30,16 @@
 - 新建的个人仓库选择 **Private**。同步任务和额外接入按本人授权启用。
 
 [MIT 许可证](LICENSE)
+
+## 先试用，后填资料
+
+下载模板后，在根目录运行下面两条命令。需要 Python 3.10 或更高版本，无需安装依赖、登录或调用付费模型。只使用 Markdown 也能按上方步骤接手。
+
+```sh
+python -B tools/brain.py --demo find "Paper Boats version 2"
+python -B tools/brain.py --demo resume
+```
+
+第一条找到[虚构纸船展清单](examples/shared/notes/second.md)，第二条定位待核对展桌尺寸的任务。去掉 `--demo` 后仅使用自己的档案，新模板应显示零项目和零任务。
+
+[工具指南与验收](docs/TOOLS.md) · [任务快照](shared/handoff-template.md) · [经验与纠错](shared/lesson-template.md) · [演示项目](examples/shared/projects/paper-boats.md)

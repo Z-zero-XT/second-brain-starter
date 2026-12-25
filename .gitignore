@@ -1,0 +1,20 @@
+# Local environments and generated files
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Keep keys, restore scratch space and manifests outside commits
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+brain-manifest*.json
+.local/
+backups/
+restored/
