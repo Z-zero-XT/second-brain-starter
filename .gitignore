@@ -18,3 +18,7 @@ brain-manifest*.json
 .local/
 backups/
 restored/
+/evidence/
+*.bundle
+*.local.json
+*.log

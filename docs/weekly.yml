@@ -1,0 +1,33 @@
+name: Private memory review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 12 * * 0'
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check and rebuild outstanding work
+        run: |
+          python3 -B tools/brain.py check
+          python3 -B tools/brain.py review --summary
+      - name: First week of the month or manual run
+        id: period
+        run: |
+          if [ "$(date -u +%d)" -le 7 ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo 'monthly=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Monthly snapshot and disposable recovery
+        if: steps.period.outputs.monthly == 'true'
+        run: |
+          python3 -B tools/brain.py quality
+          python3 -B tools/brain.py rehearse

@@ -24,7 +24,8 @@ class StarterTests(unittest.TestCase):
         # A real offline install also has entry points outside the demo tree.
         for name in ("AGENTS.md", "README.md", "shared/start-here.md", "shared/recovery.md",
                      "shared/activity-log.md", "docs/AI-DEPLOY.md", "shared/project-template.md",
-                     "shared/handoff-template.md", "shared/lesson-template.md", "tools/brain.py"):
+                     "shared/handoff-template.md", "shared/lesson-template.md", "tools/brain.py", "tools/queries.py",
+                     "tools/distill.py", "tools/assessment.py", "tools/audit.py"):
             p = self.root / name
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text("# Test entry\n", encoding="utf-8")
@@ -95,6 +96,9 @@ class StarterTests(unittest.TestCase):
         self.assertTrue(self.invoke("resume", "--task", other.stem)["selected"])
         self.replace(other, "状态：阻塞", "状态：已完成")
         self.replace(self.task, "状态：阻塞", "状态：已移交")
+        for command in ("check", "resume"):
+            self.assertEqual(self.invoke(command, expected=1)["error"], "handoff_missing_successor")
+        self.replace(self.task, "状态：已移交", "状态：已完成")
         self.assertFalse(self.invoke("resume")["options"])
 
     def test_wrong_owner(self):
