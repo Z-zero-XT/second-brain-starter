@@ -2,6 +2,7 @@
 
 - 项目ID：paper-boats
 - 别名：Paper Boats, 纸船
+- 材料别名：checklist=清单
 - 状态：active
 - 更新时间：2025-02-01
 - 下次审查：2099-02-01

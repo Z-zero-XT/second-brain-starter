@@ -58,3 +58,5 @@ gh api "repos/OWNER/REPO/contents/shared/activity-log.md?ref=main" --jq .path
 上述路径查询用于确认入口存在。执行 AI 还需通过 GitHub 文件读取或 Git 拉取核对实际文件内容。日志中省略令牌、验证码和密钥。GitHub CLI 的凭证和 Git 推送认证由本机正规登录流程配置。
 
 [返回操作指南](SETUP.md) · [GitHub CLI 命令说明](https://cli.github.com/manual/gh_repo_create)
+
+升级已有副本时先备份并在独立分支对比。保留已填写的档案、项目、日记、台账和助手目录，手动合并必要的字段与说明。工具模块须整套更新。旧快照可省略「上一份」，已有移交链需按[移交规则](GOVERNANCE.md#任务移交)逐项核对，不能凭空补接手者。定时巡查及日志强制检查须单独获准。
